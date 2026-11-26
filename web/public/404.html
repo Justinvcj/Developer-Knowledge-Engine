@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    // SPA redirect for GitHub Pages
+    var path = window.location.pathname;
+    var base = '/Developer-Knowledge-Engine/';
+    if (path.startsWith(base)) {
+      var route = path.slice(base.length);
+      if (route && route !== 'index.html') {
+        sessionStorage.setItem('spa-redirect', route);
+        window.location.replace(base);
+      }
+    }
+  </script>
+</head>
+<body></body>
+</html>

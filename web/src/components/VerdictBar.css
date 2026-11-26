@@ -1,0 +1,46 @@
+.verdict-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.verdict-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--color-bg-grouped);
+}
+
+.verdict-bar-segment {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-width: 2px;
+}
+
+.verdict-bar-label {
+  font-size: 7px;
+  font-weight: 600;
+  color: white;
+  line-height: 1;
+}
+
+.verdict-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.verdict-bar-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--size-12);
+}
+
+.verdict-bar-legend-label {
+  color: var(--color-text-secondary);
+}

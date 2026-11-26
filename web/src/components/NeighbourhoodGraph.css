@@ -1,0 +1,226 @@
+.neighbourhood-graph {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ── View toggle ───────────────────────────────── */
+.ng-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ng-view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.ng-view-toggle__btn {
+  all: unset;
+  padding: 6px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--size-13);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.ng-view-toggle__btn:hover {
+  background: var(--color-hover);
+}
+
+.ng-view-toggle__btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.ng-view-toggle__btn[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.ng-show-more {
+  all: unset;
+  font-family: var(--font-sans);
+  font-size: var(--size-13);
+  color: var(--color-accent);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.ng-show-more:hover {
+  text-decoration: underline;
+}
+
+.ng-show-more:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── SVG canvas ────────────────────────────────── */
+.ng-canvas-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.ng-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── Node hit targets ──────────────────────────── */
+.ng-node-hit {
+  cursor: pointer;
+}
+
+.ng-node-hit:focus-visible .ng-node-ring {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+/* ── Node visuals ──────────────────────────────── */
+.ng-node-circle {
+  transition: fill 150ms ease;
+}
+
+.ng-node-circle--center {
+  fill: var(--color-accent);
+}
+
+.ng-node-circle--tech {
+  fill: var(--color-bg-grouped);
+  stroke: var(--color-hairline);
+  stroke-width: 1.5;
+}
+
+.ng-node-circle--repo {
+  fill: var(--color-bg-grouped);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.ng-node-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  fill: var(--color-text);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ng-node-label--center {
+  fill: #fff;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ng-node-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+}
+
+/* ── Edges ─────────────────────────────────────── */
+.ng-edge {
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+  fill: none;
+}
+
+.ng-edge--claim {
+  stroke-dasharray: 5 3;
+}
+
+.ng-edge--fact {
+  stroke-dasharray: none;
+}
+
+/* ── Table view ────────────────────────────────── */
+.ng-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+}
+
+.ng-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: var(--size-13);
+}
+
+.ng-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  font-size: var(--size-12);
+  background: var(--color-bg-grouped);
+  border-bottom: 1px solid var(--color-hairline);
+  white-space: nowrap;
+}
+
+.ng-table td {
+  padding: 8px 12px;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-hairline);
+  font-variant-numeric: tabular-nums;
+}
+
+.ng-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ng-table__row {
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.ng-table__row:hover {
+  background: var(--color-hover);
+}
+
+.ng-table__row:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.ng-table__verdict-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ng-table__kind {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: var(--size-12);
+  background: var(--color-bg-grouped);
+  border: 1px solid var(--color-hairline);
+}
+
+/* ── Empty state ───────────────────────────────── */
+.ng-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--size-15);
+}

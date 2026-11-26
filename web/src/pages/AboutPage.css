@@ -1,0 +1,136 @@
+.about-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: var(--max-measure);
+}
+
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-title {
+  font-size: var(--size-28);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-heading {
+  font-size: var(--size-17);
+  font-weight: 600;
+}
+
+.about-section p {
+  color: var(--color-text);
+  line-height: var(--leading-body);
+}
+
+.about-definitions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-definitions dt {
+  font-weight: 600;
+  font-size: var(--size-15);
+}
+
+.about-definitions dd {
+  margin-left: 0;
+  color: var(--color-text-secondary);
+  line-height: var(--leading-body);
+}
+
+.about-verdict-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-verdict-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-hairline);
+  line-height: var(--leading-body);
+}
+
+.about-verdict-row:last-child {
+  border-bottom: none;
+}
+
+.about-verdict-row strong {
+  font-weight: 600;
+  flex-shrink: 0;
+  min-width: 100px;
+}
+
+.about-verdict-row span {
+  color: var(--color-text-secondary);
+}
+
+.about-limitations {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-limitations li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-hairline);
+  color: var(--color-text);
+  line-height: var(--leading-body);
+}
+
+.about-limitations li:last-child {
+  border-bottom: none;
+}
+
+.about-note {
+  font-size: var(--size-13);
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.about-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.about-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--size-13);
+}
+
+.about-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-hairline);
+  white-space: nowrap;
+}
+
+.about-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+@media (max-width: 768px) {
+  .about-title {
+    font-size: var(--size-22);
+  }
+}

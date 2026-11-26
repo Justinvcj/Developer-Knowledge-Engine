@@ -1,0 +1,21 @@
+.verdict-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--size-13);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.verdict-badge--large {
+  font-size: var(--size-22);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  gap: 8px;
+}
+
+.verdict-badge[data-verdict="supported"] { color: var(--verdict-supported); }
+.verdict-badge[data-verdict="unsupported"] { color: var(--verdict-unsupported); }
+.verdict-badge[data-verdict="contradicted"] { color: var(--verdict-contradicted); }
+.verdict-badge[data-verdict="unverifiable"] { color: var(--verdict-unverifiable); }
+.verdict-badge[data-verdict="undocumented"] { color: var(--verdict-undocumented); }
