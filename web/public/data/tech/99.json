@@ -1,0 +1,38 @@
+{
+  "entity": {
+    "id": 99,
+    "name": "<img src=x onerror=alert(1)>",
+    "type": "concept",
+    "factRepoCount": 0,
+    "claimRepoCount": 1
+  },
+  "items": [
+    {
+      "id": "flask-claim-6",
+      "kind": "claim",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "integrates_with",
+      "object": {
+        "id": 99,
+        "name": "<img src=x onerror=alert(1)>",
+        "type": "concept"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about <img src=x onerror=alert(1)> cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "docs/extensions.rst",
+        "line": 61,
+        "before": "For more information, see the project documentation.",
+        "quote": "Extensions can hook into the request lifecycle via signals.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

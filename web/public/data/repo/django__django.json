@@ -1,0 +1,386 @@
+[
+  {
+    "id": "django-fact-1",
+    "kind": "fact",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "depends_on",
+    "object": {
+      "id": 1,
+      "name": "Python",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about Python matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "pyproject.toml",
+      "line": 14,
+      "raw": "requires-python = \">= 3.10\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": null
+  },
+  {
+    "id": "django-claim-1",
+    "kind": "claim",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "written_in",
+    "object": {
+      "id": 1,
+      "name": "Python",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about Python matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "README.rst",
+      "line": 1,
+      "before": "For more information, see the project documentation.",
+      "quote": "Django is a high-level Python web framework that encourages rapid development.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "pyproject.toml",
+      "line": 14,
+      "raw": "requires-python = \">= 3.10\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "django-fact-2",
+    "kind": "fact",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "depends_on",
+    "object": {
+      "id": 19,
+      "name": "PostgreSQL",
+      "type": "service"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "PostgreSQL is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "tests/requirements/postgres.txt",
+      "line": 1,
+      "raw": "psycopg>=3.1.8",
+      "sourceKind": "manifest",
+      "scope": "optional"
+    },
+    "run": null
+  },
+  {
+    "id": "django-claim-2",
+    "kind": "claim",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "requires_service",
+    "object": {
+      "id": 19,
+      "name": "PostgreSQL",
+      "type": "service"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about PostgreSQL matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "docs/ref/databases.txt",
+      "line": 210,
+      "before": "For more information, see the project documentation.",
+      "quote": "Django supports PostgreSQL 14 and higher as a database backend.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "tests/requirements/postgres.txt",
+      "line": 1,
+      "raw": "psycopg>=3.1.8",
+      "sourceKind": "manifest",
+      "scope": "optional"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "django-fact-3",
+    "kind": "fact",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "depends_on",
+    "object": {
+      "id": 11,
+      "name": "Jinja2",
+      "type": "package"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "Jinja2 is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "pyproject.toml",
+      "line": 40,
+      "raw": "jinja2 >= 2.11.0",
+      "sourceKind": "manifest",
+      "scope": "optional"
+    },
+    "run": null
+  },
+  {
+    "id": "django-claim-3",
+    "kind": "claim",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "depends_on",
+    "object": {
+      "id": 11,
+      "name": "Jinja2",
+      "type": "package"
+    },
+    "verdict": "contradicted",
+    "ruleId": "dep-check-03",
+    "explanation": "Extracted facts conflict with what the documentation says about Jinja2.",
+    "evidence": {
+      "path": "docs/topics/templates.txt",
+      "line": 12,
+      "before": "For more information, see the project documentation.",
+      "quote": "Django requires Jinja2 for all template rendering.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "pyproject.toml",
+      "line": 40,
+      "raw": "jinja2 >= 2.11.0",
+      "sourceKind": "manifest",
+      "scope": "optional"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "django-claim-4",
+    "kind": "claim",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "depends_on",
+    "object": {
+      "id": 12,
+      "name": "numpy",
+      "type": "package"
+    },
+    "verdict": "unsupported",
+    "ruleId": "dep-check-02",
+    "explanation": "No manifest, lockfile, or import evidence for numpy was found in the repository.",
+    "evidence": {
+      "path": "docs/topics/db/queries.txt",
+      "line": 77,
+      "before": "For more information, see the project documentation.",
+      "quote": "QuerySet aggregation relies on numpy for vectorized computation.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "django-fact-4",
+    "kind": "fact",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "depends_on",
+    "object": {
+      "id": 14,
+      "name": "pip",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about pip matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "docs/requirements.txt",
+      "line": 3,
+      "raw": "pip",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "django-claim-5",
+    "kind": "claim",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "integrates_with",
+    "object": {
+      "id": 14,
+      "name": "pip",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about pip matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "docs/intro/install.txt",
+      "line": 31,
+      "before": "For more information, see the project documentation.",
+      "quote": "The recommended way to install Django is with pip.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "docs/requirements.txt",
+      "line": 3,
+      "raw": "pip",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "django-fact-5",
+    "kind": "fact",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "depends_on",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "GitHub Actions is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": ".github/workflows/tests.yml",
+      "line": 22,
+      "raw": "uses: actions/checkout@v4",
+      "sourceKind": "ci",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "django-claim-6",
+    "kind": "claim",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "depends_on",
+    "object": {
+      "id": 20,
+      "name": "pytest",
+      "type": "tool"
+    },
+    "verdict": "unsupported",
+    "ruleId": "dep-check-02",
+    "explanation": "No manifest, lockfile, or import evidence for pytest was found in the repository.",
+    "evidence": {
+      "path": "docs/internals/contributing/writing-code/unit-tests.txt",
+      "line": 40,
+      "before": "For more information, see the project documentation.",
+      "quote": "Django test suite is built on pytest fixtures.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "django-fact-6",
+    "kind": "fact",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "depends_on",
+    "object": {
+      "id": 2,
+      "name": "JavaScript",
+      "type": "language"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "package.json",
+      "line": 9,
+      "raw": "\"eslint\": \"^8.57.0\"",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "django-claim-7",
+    "kind": "claim",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "alternative_to",
+    "object": {
+      "id": 5,
+      "name": "Flask",
+      "type": "framework"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about Flask cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "docs/faq/general.txt",
+      "line": 55,
+      "before": "For more information, see the project documentation.",
+      "quote": "Django can be used as an alternative to lightweight frameworks such as Flask.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "django-claim-8",
+    "kind": "claim",
+    "repo": "django/django",
+    "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+    "relation": "requires_service",
+    "object": {
+      "id": 16,
+      "name": "Docker",
+      "type": "service"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about Docker cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "docs/howto/deployment/index.txt",
+      "line": 18,
+      "before": "For more information, see the project documentation.",
+      "quote": "Django applications are commonly deployed in Docker containers.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  }
+]

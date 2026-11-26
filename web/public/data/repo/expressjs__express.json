@@ -1,0 +1,416 @@
+[
+  {
+    "id": "express-fact-1",
+    "kind": "fact",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "depends_on",
+    "object": {
+      "id": 13,
+      "name": "body-parser",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about body-parser matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "package.json",
+      "line": 32,
+      "raw": "\"body-parser\": \"1.20.3\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": null
+  },
+  {
+    "id": "express-claim-1",
+    "kind": "claim",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "written_in",
+    "object": {
+      "id": 2,
+      "name": "JavaScript",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about JavaScript matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "Readme.md",
+      "line": 6,
+      "before": "For more information, see the project documentation.",
+      "quote": "Fast, unopinionated, minimalist web framework for Node.js.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "package.json",
+      "line": 2,
+      "raw": "\"main\": \"index.js\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "express-claim-2",
+    "kind": "claim",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "depends_on",
+    "object": {
+      "id": 13,
+      "name": "body-parser",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about body-parser matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "Readme.md",
+      "line": 92,
+      "before": "For more information, see the project documentation.",
+      "quote": "Express uses body-parser to parse incoming request bodies.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "package.json",
+      "line": 32,
+      "raw": "\"body-parser\": \"1.20.3\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "express-fact-2",
+    "kind": "fact",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "depends_on",
+    "object": {
+      "id": 15,
+      "name": "npm",
+      "type": "package"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "npm is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "package-lock.json",
+      "line": 1,
+      "raw": "\"lockfileVersion\": 3",
+      "sourceKind": "lockfile",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "express-fact-3",
+    "kind": "fact",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "depends_on",
+    "object": {
+      "id": 2,
+      "name": "JavaScript",
+      "type": "language"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "package.json",
+      "line": 70,
+      "raw": "\"node\": \">= 0.10.0\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": null
+  },
+  {
+    "id": "express-claim-3",
+    "kind": "claim",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "requires_service",
+    "object": {
+      "id": 19,
+      "name": "PostgreSQL",
+      "type": "service"
+    },
+    "verdict": "unsupported",
+    "ruleId": "R002",
+    "explanation": "No manifest, lockfile, or import evidence for PostgreSQL was found in the repository.",
+    "evidence": {
+      "path": "Readme.md",
+      "line": 140,
+      "before": "For more information, see the project documentation.",
+      "quote": "Express ships with a built-in PostgreSQL session store.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "express-claim-4",
+    "kind": "claim",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "integrates_with",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about GitHub Actions matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "Contributing.md",
+      "line": 55,
+      "before": "For more information, see the project documentation.",
+      "quote": "All pull requests are tested on GitHub Actions across supported Node versions.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": ".github/workflows/ci.yml",
+      "line": 1,
+      "raw": "name: ci",
+      "sourceKind": "ci",
+      "scope": "dev"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "express-fact-4",
+    "kind": "fact",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "depends_on",
+    "object": {
+      "id": 20,
+      "name": "pytest",
+      "type": "tool"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "pytest is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "package.json",
+      "line": 60,
+      "raw": "\"mocha\": \"10.2.0\"",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "express-claim-5",
+    "kind": "claim",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "depends_on",
+    "object": {
+      "id": 21,
+      "name": "webpack",
+      "type": "tool"
+    },
+    "verdict": "contradicted",
+    "ruleId": "dep-check-03",
+    "explanation": "Extracted facts conflict with what the documentation says about webpack.",
+    "evidence": {
+      "path": "Readme.md",
+      "line": 118,
+      "before": "For more information, see the project documentation.",
+      "quote": "Express bundles its client assets using webpack.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "package.json",
+      "line": 55,
+      "raw": "\"devDependencies\": { \"mocha\", \"nyc\", \"supertest\" }",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "express-claim-6",
+    "kind": "claim",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "alternative_to",
+    "object": {
+      "id": 5,
+      "name": "Flask",
+      "type": "framework"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about Flask cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "Readme.md",
+      "line": 160,
+      "before": "For more information, see the project documentation.",
+      "quote": "Express is often compared with Flask in the Python ecosystem.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "express-fact-5",
+    "kind": "fact",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "depends_on",
+    "object": {
+      "id": 16,
+      "name": "Docker",
+      "type": "service"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "Docker is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "examples/docker/Dockerfile",
+      "line": 1,
+      "raw": "FROM node:20-alpine",
+      "sourceKind": "container",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "express-claim-7",
+    "kind": "claim",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "written_in",
+    "object": {
+      "id": 3,
+      "name": "TypeScript",
+      "type": "language"
+    },
+    "verdict": "unsupported",
+    "ruleId": "R002",
+    "explanation": "No manifest, lockfile, or import evidence for TypeScript was found in the repository.",
+    "evidence": {
+      "path": "Readme.md",
+      "line": 22,
+      "before": "For more information, see the project documentation.",
+      "quote": "The Express codebase is written in TypeScript.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "express-fact-6",
+    "kind": "fact",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "depends_on",
+    "object": {
+      "id": 15,
+      "name": "npm",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about npm matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": ".github/workflows/ci.yml",
+      "line": 30,
+      "raw": "run: npm install",
+      "sourceKind": "ci",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "express-claim-8",
+    "kind": "claim",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "depends_on",
+    "object": {
+      "id": 15,
+      "name": "npm",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about npm matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "Readme.md",
+      "line": 47,
+      "before": "For more information, see the project documentation.",
+      "quote": "Install Express with npm install express.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "package.json",
+      "line": 1,
+      "raw": "\"name\": \"express\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "express-fact-7",
+    "kind": "fact",
+    "repo": "expressjs/express",
+    "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+    "relation": "imports",
+    "object": {
+      "id": 2,
+      "name": "JavaScript",
+      "type": "language"
+    },
+    "verdict": "undocumented",
+    "ruleId": "R005",
+    "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "lib/application.js",
+      "line": 1,
+      "raw": "var finalhandler = require('finalhandler');",
+      "sourceKind": "import",
+      "scope": "runtime"
+    },
+    "run": null
+  }
+]

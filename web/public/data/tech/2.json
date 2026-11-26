@@ -1,0 +1,221 @@
+{
+  "entity": {
+    "id": 2,
+    "name": "JavaScript",
+    "type": "language",
+    "factRepoCount": 4,
+    "claimRepoCount": 2
+  },
+  "items": [
+    {
+      "id": "express-claim-1",
+      "kind": "claim",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "written_in",
+      "object": {
+        "id": 2,
+        "name": "JavaScript",
+        "type": "language"
+      },
+      "verdict": "supported",
+      "ruleId": "R001",
+      "explanation": "The claim about JavaScript matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "Readme.md",
+        "line": 6,
+        "before": "For more information, see the project documentation.",
+        "quote": "Fast, unopinionated, minimalist web framework for Node.js.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "package.json",
+        "line": 2,
+        "raw": "\"main\": \"index.js\"",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "express-fact-3",
+      "kind": "fact",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "depends_on",
+      "object": {
+        "id": 2,
+        "name": "JavaScript",
+        "type": "language"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "package.json",
+        "line": 70,
+        "raw": "\"node\": \">= 0.10.0\"",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": null
+    },
+    {
+      "id": "express-fact-7",
+      "kind": "fact",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "imports",
+      "object": {
+        "id": 2,
+        "name": "JavaScript",
+        "type": "language"
+      },
+      "verdict": "undocumented",
+      "ruleId": "R005",
+      "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "lib/application.js",
+        "line": 1,
+        "raw": "var finalhandler = require('finalhandler');",
+        "sourceKind": "import",
+        "scope": "runtime"
+      },
+      "run": null
+    },
+    {
+      "id": "django-fact-6",
+      "kind": "fact",
+      "repo": "django/django",
+      "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+      "relation": "depends_on",
+      "object": {
+        "id": 2,
+        "name": "JavaScript",
+        "type": "language"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "package.json",
+        "line": 9,
+        "raw": "\"eslint\": \"^8.57.0\"",
+        "sourceKind": "manifest",
+        "scope": "dev"
+      },
+      "run": null
+    },
+    {
+      "id": "react-fact-1",
+      "kind": "fact",
+      "repo": "facebook/react",
+      "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+      "relation": "depends_on",
+      "object": {
+        "id": 2,
+        "name": "JavaScript",
+        "type": "language"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "package.json",
+        "line": 20,
+        "raw": "\"node\": \"^20.19.0 || >=22.12.0\"",
+        "sourceKind": "manifest",
+        "scope": "build"
+      },
+      "run": null
+    },
+    {
+      "id": "react-claim-1",
+      "kind": "claim",
+      "repo": "facebook/react",
+      "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+      "relation": "written_in",
+      "object": {
+        "id": 2,
+        "name": "JavaScript",
+        "type": "language"
+      },
+      "verdict": "supported",
+      "ruleId": "R001",
+      "explanation": "The claim about JavaScript matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "README.md",
+        "line": 3,
+        "before": "For more information, see the project documentation.",
+        "quote": "React is a JavaScript library for building user interfaces.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "package.json",
+        "line": 1,
+        "raw": "\"name\": \"react-build\"",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "react-fact-4",
+      "kind": "fact",
+      "repo": "facebook/react",
+      "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+      "relation": "depends_on",
+      "object": {
+        "id": 2,
+        "name": "JavaScript",
+        "type": "language"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about JavaScript matches a fact extracted from the repository manifests.",
+      "evidence": null,
+      "fact": {
+        "path": "packages/react/package.json",
+        "line": 20,
+        "raw": "\"scheduler\": \"^0.27.0\"",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": null
+    },
+    {
+      "id": "rust-fact-4",
+      "kind": "fact",
+      "repo": "rust-lang/rust",
+      "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+      "relation": "depends_on",
+      "object": {
+        "id": 2,
+        "name": "JavaScript",
+        "type": "language"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "package.json",
+        "line": 1,
+        "raw": "\"name\": \"rust-docs-tools\"",
+        "sourceKind": "manifest",
+        "scope": "dev"
+      },
+      "run": null
+    }
+  ]
+}

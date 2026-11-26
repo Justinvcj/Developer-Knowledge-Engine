@@ -1,0 +1,512 @@
+[
+  {
+    "id": "flask-fact-1",
+    "kind": "fact",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 10,
+      "name": "Werkzeug",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about Werkzeug matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "requirements.txt",
+      "line": 1,
+      "raw": "werkzeug>=3.0.0",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": null
+  },
+  {
+    "id": "flask-claim-1",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "written_in",
+    "object": {
+      "id": 1,
+      "name": "Python",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about Python matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "README.md",
+      "line": 3,
+      "before": "For more information, see the project documentation.",
+      "quote": "Flask is a lightweight WSGI web application framework written in Python.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "pyproject.toml",
+      "line": 12,
+      "raw": "requires-python = \">=3.8\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-fact-2",
+    "kind": "fact",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 11,
+      "name": "Jinja2",
+      "type": "package"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "Jinja2 is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "setup.cfg",
+      "line": 34,
+      "raw": "Jinja2>=3.1.2",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": null
+  },
+  {
+    "id": "flask-claim-2",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 27,
+      "name": "Click",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about Click matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "docs/installation.rst",
+      "line": 22,
+      "before": "For more information, see the project documentation.",
+      "quote": "Flask depends on the Click library to provide its command line interface.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "pyproject.toml",
+      "line": 27,
+      "raw": "\"click>=8.1.3\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-claim-3",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 12,
+      "name": "numpy",
+      "type": "package"
+    },
+    "verdict": "unsupported",
+    "ruleId": "dep-check-02",
+    "explanation": "No manifest, lockfile, or import evidence for numpy was found in the repository.",
+    "evidence": {
+      "path": "docs/quickstart.rst",
+      "line": 140,
+      "before": "For more information, see the project documentation.",
+      "quote": "Flask requires numpy for its built-in JSON serialization of arrays.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-claim-4",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 20,
+      "name": "pytest",
+      "type": "tool"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about pytest matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "CONTRIBUTING.rst",
+      "line": 48,
+      "before": "For more information, see the project documentation.",
+      "quote": "Tests are run with pytest; install the test requirements first.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "requirements/tests.txt",
+      "line": 3,
+      "raw": "pytest",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-claim-5",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "integrates_with",
+    "object": {
+      "id": 20,
+      "name": "pytest",
+      "type": "tool"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about pytest matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "docs/testing.rst",
+      "line": 9,
+      "before": "For more information, see the project documentation.",
+      "quote": "The project uses <script>alert(1)</script> for testing",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "requirements/tests.txt",
+      "line": 3,
+      "raw": "pytest",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-claim-6",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "integrates_with",
+    "object": {
+      "id": 99,
+      "name": "<img src=x onerror=alert(1)>",
+      "type": "concept"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about <img src=x onerror=alert(1)> cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "docs/extensions.rst",
+      "line": 61,
+      "before": "For more information, see the project documentation.",
+      "quote": "Extensions can hook into the request lifecycle via signals.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-claim-7",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "requires_service",
+    "object": {
+      "id": 19,
+      "name": "PostgreSQL",
+      "type": "service"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about PostgreSQL cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "docs/patterns/sqlalchemy.rst",
+      "line": 14,
+      "before": "For more information, see the project documentation.",
+      "quote": "A production deployment typically uses PostgreSQL as its database.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-fact-3",
+    "kind": "fact",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 14,
+      "name": "pip",
+      "type": "package"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "pip is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "requirements/dev.txt",
+      "line": 5,
+      "raw": "pip-tools",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "flask-fact-4",
+    "kind": "fact",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about GitHub Actions matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": ".github/workflows/tests.yaml",
+      "line": 18,
+      "raw": "uses: actions/setup-python@v5",
+      "sourceKind": "ci",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "flask-claim-8",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "integrates_with",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about GitHub Actions matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "CONTRIBUTING.rst",
+      "line": 72,
+      "before": "For more information, see the project documentation.",
+      "quote": "Continuous integration runs on GitHub Actions for every pull request.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": ".github/workflows/tests.yaml",
+      "line": 1,
+      "raw": "name: Tests",
+      "sourceKind": "ci",
+      "scope": "dev"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-claim-9",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 10,
+      "name": "Werkzeug",
+      "type": "package"
+    },
+    "verdict": "contradicted",
+    "ruleId": "dep-check-03",
+    "explanation": "Extracted facts conflict with what the documentation says about Werkzeug.",
+    "evidence": {
+      "path": "docs/installation.rst",
+      "line": 15,
+      "before": "For more information, see the project documentation.",
+      "quote": "Flask requires Werkzeug 1.x and does not support newer releases.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "requirements.txt",
+      "line": 1,
+      "raw": "werkzeug>=3.0.0",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-fact-5",
+    "kind": "fact",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 16,
+      "name": "Docker",
+      "type": "service"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "Docker is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "Dockerfile",
+      "line": 1,
+      "raw": "FROM python:3.12-slim",
+      "sourceKind": "container",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "flask-claim-10",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "alternative_to",
+    "object": {
+      "id": 7,
+      "name": "Django",
+      "type": "framework"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about Django cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "docs/foreword.rst",
+      "line": 33,
+      "before": "For more information, see the project documentation.",
+      "quote": "Flask is an alternative to Django for developers who want a smaller core.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-fact-6",
+    "kind": "fact",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "depends_on",
+    "object": {
+      "id": 23,
+      "name": "make",
+      "type": "tool"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "make is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "Makefile",
+      "line": 4,
+      "raw": "pip install -r requirements/dev.txt",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "flask-claim-11",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "supersedes",
+    "object": {
+      "id": 7,
+      "name": "Django",
+      "type": "framework"
+    },
+    "verdict": "unsupported",
+    "ruleId": "R002",
+    "explanation": "No manifest, lockfile, or import evidence for Django was found in the repository.",
+    "evidence": {
+      "path": "docs/changes.rst",
+      "line": 201,
+      "before": "For more information, see the project documentation.",
+      "quote": "Flask supersedes the earlier Django-based prototype of the project.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "flask-claim-12",
+    "kind": "claim",
+    "repo": "pallets/flask",
+    "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "relation": "written_in",
+    "object": {
+      "id": 25,
+      "name": "C",
+      "type": "language"
+    },
+    "verdict": "contradicted",
+    "ruleId": "R003",
+    "explanation": "Extracted facts conflict with what the documentation says about C.",
+    "evidence": {
+      "path": "README.md",
+      "line": 40,
+      "before": "For more information, see the project documentation.",
+      "quote": "The core of Flask is implemented in C for maximum performance.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "pyproject.toml",
+      "line": 12,
+      "raw": "requires-python = \">=3.8\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  }
+]

@@ -1,0 +1,251 @@
+[
+  {
+    "id": "rust-fact-1",
+    "kind": "fact",
+    "repo": "rust-lang/rust",
+    "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+    "relation": "depends_on",
+    "object": {
+      "id": 22,
+      "name": "cargo",
+      "type": "tool"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about cargo matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "Cargo.toml",
+      "line": 1,
+      "raw": "[workspace]",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "rust-claim-1",
+    "kind": "claim",
+    "repo": "rust-lang/rust",
+    "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+    "relation": "written_in",
+    "object": {
+      "id": 4,
+      "name": "Rust",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about Rust matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "README.md",
+      "line": 3,
+      "before": "For more information, see the project documentation.",
+      "quote": "This is the main source code repository for Rust, a language empowering everyone.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "Cargo.toml",
+      "line": 3,
+      "raw": "members = [\"compiler/rustc\"]",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "rust-claim-2",
+    "kind": "claim",
+    "repo": "rust-lang/rust",
+    "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+    "relation": "depends_on",
+    "object": {
+      "id": 1,
+      "name": "Python",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about Python matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "README.md",
+      "line": 70,
+      "before": "For more information, see the project documentation.",
+      "quote": "Building from source requires Python 3 to run the x.py build script.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "x.py",
+      "line": 1,
+      "raw": "#!/usr/bin/env python3",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "rust-fact-2",
+    "kind": "fact",
+    "repo": "rust-lang/rust",
+    "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+    "relation": "depends_on",
+    "object": {
+      "id": 26,
+      "name": "C++",
+      "type": "language"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "C++ is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "src/llvm-project/CMakeLists.txt",
+      "line": 1,
+      "raw": "project(LLVM CXX C)",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "rust-claim-3",
+    "kind": "claim",
+    "repo": "rust-lang/rust",
+    "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+    "relation": "depends_on",
+    "object": {
+      "id": 23,
+      "name": "make",
+      "type": "tool"
+    },
+    "verdict": "unsupported",
+    "ruleId": "dep-check-02",
+    "explanation": "No manifest, lockfile, or import evidence for make was found in the repository.",
+    "evidence": {
+      "path": "README.md",
+      "line": 95,
+      "before": "For more information, see the project documentation.",
+      "quote": "Rust builds are driven by a top-level Makefile.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "rust-claim-4",
+    "kind": "claim",
+    "repo": "rust-lang/rust",
+    "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+    "relation": "integrates_with",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about GitHub Actions cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "CONTRIBUTING.md",
+      "line": 33,
+      "before": "For more information, see the project documentation.",
+      "quote": "Pull requests run additional jobs on GitHub Actions.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "rust-fact-3",
+    "kind": "fact",
+    "repo": "rust-lang/rust",
+    "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+    "relation": "depends_on",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "GitHub Actions is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": ".github/workflows/ci.yml",
+      "line": 1,
+      "raw": "name: CI",
+      "sourceKind": "ci",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "rust-claim-5",
+    "kind": "claim",
+    "repo": "rust-lang/rust",
+    "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+    "relation": "written_in",
+    "object": {
+      "id": 24,
+      "name": "Go",
+      "type": "language"
+    },
+    "verdict": "contradicted",
+    "ruleId": "R003",
+    "explanation": "Extracted facts conflict with what the documentation says about Go.",
+    "evidence": {
+      "path": "README.md",
+      "line": 22,
+      "before": "For more information, see the project documentation.",
+      "quote": "The compiler driver is written in Go for fast startup.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "compiler/rustc/Cargo.toml",
+      "line": 1,
+      "raw": "[package] name = \"rustc\"",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "rust-fact-4",
+    "kind": "fact",
+    "repo": "rust-lang/rust",
+    "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+    "relation": "depends_on",
+    "object": {
+      "id": 2,
+      "name": "JavaScript",
+      "type": "language"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "package.json",
+      "line": 1,
+      "raw": "\"name\": \"rust-docs-tools\"",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": null
+  }
+]

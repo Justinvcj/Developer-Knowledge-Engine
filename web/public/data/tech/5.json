@@ -1,0 +1,92 @@
+{
+  "entity": {
+    "id": 5,
+    "name": "Flask",
+    "type": "framework",
+    "factRepoCount": 0,
+    "claimRepoCount": 3
+  },
+  "items": [
+    {
+      "id": "express-claim-6",
+      "kind": "claim",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "alternative_to",
+      "object": {
+        "id": 5,
+        "name": "Flask",
+        "type": "framework"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about Flask cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "Readme.md",
+        "line": 160,
+        "before": "For more information, see the project documentation.",
+        "quote": "Express is often compared with Flask in the Python ecosystem.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "django-claim-7",
+      "kind": "claim",
+      "repo": "django/django",
+      "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+      "relation": "alternative_to",
+      "object": {
+        "id": 5,
+        "name": "Flask",
+        "type": "framework"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about Flask cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "docs/faq/general.txt",
+        "line": 55,
+        "before": "For more information, see the project documentation.",
+        "quote": "Django can be used as an alternative to lightweight frameworks such as Flask.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "react-claim-8",
+      "kind": "claim",
+      "repo": "facebook/react",
+      "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+      "relation": "alternative_to",
+      "object": {
+        "id": 5,
+        "name": "Flask",
+        "type": "framework"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about Flask cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "README.md",
+        "line": 15,
+        "before": "For more information, see the project documentation.",
+        "quote": "React is a popular alternative to server-rendered frameworks like Flask templates.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

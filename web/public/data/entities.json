@@ -1,0 +1,198 @@
+[
+  {
+    "id": 1,
+    "name": "Python",
+    "type": "language",
+    "factRepoCount": 5,
+    "claimRepoCount": 4
+  },
+  {
+    "id": 2,
+    "name": "JavaScript",
+    "type": "language",
+    "factRepoCount": 4,
+    "claimRepoCount": 2
+  },
+  {
+    "id": 3,
+    "name": "TypeScript",
+    "type": "language",
+    "factRepoCount": 1,
+    "claimRepoCount": 3
+  },
+  {
+    "id": 4,
+    "name": "Rust",
+    "type": "language",
+    "factRepoCount": 2,
+    "claimRepoCount": 3
+  },
+  {
+    "id": 5,
+    "name": "Flask",
+    "type": "framework",
+    "factRepoCount": 0,
+    "claimRepoCount": 3
+  },
+  {
+    "id": 6,
+    "name": "Express",
+    "type": "framework",
+    "factRepoCount": 0,
+    "claimRepoCount": 0
+  },
+  {
+    "id": 7,
+    "name": "Django",
+    "type": "framework",
+    "factRepoCount": 0,
+    "claimRepoCount": 1
+  },
+  {
+    "id": 8,
+    "name": "React",
+    "type": "framework",
+    "factRepoCount": 0,
+    "claimRepoCount": 0
+  },
+  {
+    "id": 9,
+    "name": "TensorFlow",
+    "type": "framework",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  {
+    "id": 10,
+    "name": "Werkzeug",
+    "type": "package",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  {
+    "id": 11,
+    "name": "Jinja2",
+    "type": "package",
+    "factRepoCount": 2,
+    "claimRepoCount": 1
+  },
+  {
+    "id": 12,
+    "name": "numpy",
+    "type": "package",
+    "factRepoCount": 1,
+    "claimRepoCount": 3
+  },
+  {
+    "id": 13,
+    "name": "body-parser",
+    "type": "package",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  {
+    "id": 14,
+    "name": "pip",
+    "type": "package",
+    "factRepoCount": 3,
+    "claimRepoCount": 1
+  },
+  {
+    "id": 15,
+    "name": "npm",
+    "type": "package",
+    "factRepoCount": 2,
+    "claimRepoCount": 2
+  },
+  {
+    "id": 16,
+    "name": "Docker",
+    "type": "service",
+    "factRepoCount": 4,
+    "claimRepoCount": 4
+  },
+  {
+    "id": 17,
+    "name": "Kubernetes",
+    "type": "service",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  {
+    "id": 18,
+    "name": "GitHub Actions",
+    "type": "service",
+    "factRepoCount": 7,
+    "claimRepoCount": 6
+  },
+  {
+    "id": 19,
+    "name": "PostgreSQL",
+    "type": "service",
+    "factRepoCount": 1,
+    "claimRepoCount": 4
+  },
+  {
+    "id": 20,
+    "name": "pytest",
+    "type": "tool",
+    "factRepoCount": 3,
+    "claimRepoCount": 2
+  },
+  {
+    "id": 21,
+    "name": "webpack",
+    "type": "tool",
+    "factRepoCount": 2,
+    "claimRepoCount": 2
+  },
+  {
+    "id": 22,
+    "name": "cargo",
+    "type": "tool",
+    "factRepoCount": 1,
+    "claimRepoCount": 0
+  },
+  {
+    "id": 23,
+    "name": "make",
+    "type": "tool",
+    "factRepoCount": 4,
+    "claimRepoCount": 4
+  },
+  {
+    "id": 24,
+    "name": "Go",
+    "type": "language",
+    "factRepoCount": 2,
+    "claimRepoCount": 2
+  },
+  {
+    "id": 25,
+    "name": "C",
+    "type": "language",
+    "factRepoCount": 3,
+    "claimRepoCount": 2
+  },
+  {
+    "id": 26,
+    "name": "C++",
+    "type": "language",
+    "factRepoCount": 2,
+    "claimRepoCount": 2
+  },
+  {
+    "id": 27,
+    "name": "Click",
+    "type": "package",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  {
+    "id": 99,
+    "name": "<img src=x onerror=alert(1)>",
+    "type": "concept",
+    "factRepoCount": 0,
+    "claimRepoCount": 1
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "entity": {
+    "id": 19,
+    "name": "PostgreSQL",
+    "type": "service",
+    "factRepoCount": 1,
+    "claimRepoCount": 4
+  },
+  "items": [
+    {
+      "id": "flask-claim-7",
+      "kind": "claim",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "requires_service",
+      "object": {
+        "id": 19,
+        "name": "PostgreSQL",
+        "type": "service"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about PostgreSQL cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "docs/patterns/sqlalchemy.rst",
+        "line": 14,
+        "before": "For more information, see the project documentation.",
+        "quote": "A production deployment typically uses PostgreSQL as its database.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "express-claim-3",
+      "kind": "claim",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "requires_service",
+      "object": {
+        "id": 19,
+        "name": "PostgreSQL",
+        "type": "service"
+      },
+      "verdict": "unsupported",
+      "ruleId": "R002",
+      "explanation": "No manifest, lockfile, or import evidence for PostgreSQL was found in the repository.",
+      "evidence": {
+        "path": "Readme.md",
+        "line": 140,
+        "before": "For more information, see the project documentation.",
+        "quote": "Express ships with a built-in PostgreSQL session store.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "django-fact-2",
+      "kind": "fact",
+      "repo": "django/django",
+      "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+      "relation": "depends_on",
+      "object": {
+        "id": 19,
+        "name": "PostgreSQL",
+        "type": "service"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "PostgreSQL is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "tests/requirements/postgres.txt",
+        "line": 1,
+        "raw": "psycopg>=3.1.8",
+        "sourceKind": "manifest",
+        "scope": "optional"
+      },
+      "run": null
+    },
+    {
+      "id": "django-claim-2",
+      "kind": "claim",
+      "repo": "django/django",
+      "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+      "relation": "requires_service",
+      "object": {
+        "id": 19,
+        "name": "PostgreSQL",
+        "type": "service"
+      },
+      "verdict": "supported",
+      "ruleId": "R001",
+      "explanation": "The claim about PostgreSQL matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "docs/ref/databases.txt",
+        "line": 210,
+        "before": "For more information, see the project documentation.",
+        "quote": "Django supports PostgreSQL 14 and higher as a database backend.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "tests/requirements/postgres.txt",
+        "line": 1,
+        "raw": "psycopg>=3.1.8",
+        "sourceKind": "manifest",
+        "scope": "optional"
+      },
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "kubernetes-claim-4",
+      "kind": "claim",
+      "repo": "kubernetes/kubernetes",
+      "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+      "relation": "integrates_with",
+      "object": {
+        "id": 19,
+        "name": "PostgreSQL",
+        "type": "service"
+      },
+      "verdict": "unsupported",
+      "ruleId": "R002",
+      "explanation": "No manifest, lockfile, or import evidence for PostgreSQL was found in the repository.",
+      "evidence": {
+        "path": "README.md",
+        "line": 66,
+        "before": "For more information, see the project documentation.",
+        "quote": "Kubernetes bundles PostgreSQL as its default state store.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

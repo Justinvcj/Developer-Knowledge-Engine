@@ -1,0 +1,125 @@
+{
+  "entity": {
+    "id": 25,
+    "name": "C",
+    "type": "language",
+    "factRepoCount": 3,
+    "claimRepoCount": 2
+  },
+  "items": [
+    {
+      "id": "flask-claim-12",
+      "kind": "claim",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "written_in",
+      "object": {
+        "id": 25,
+        "name": "C",
+        "type": "language"
+      },
+      "verdict": "contradicted",
+      "ruleId": "R003",
+      "explanation": "Extracted facts conflict with what the documentation says about C.",
+      "evidence": {
+        "path": "README.md",
+        "line": 40,
+        "before": "For more information, see the project documentation.",
+        "quote": "The core of Flask is implemented in C for maximum performance.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "pyproject.toml",
+        "line": 12,
+        "raw": "requires-python = \">=3.8\"",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "kubernetes-fact-5",
+      "kind": "fact",
+      "repo": "kubernetes/kubernetes",
+      "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+      "relation": "depends_on",
+      "object": {
+        "id": 25,
+        "name": "C",
+        "type": "language"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "C is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "third_party/forked/golang/Makefile",
+        "line": 1,
+        "raw": "CGO_ENABLED=0",
+        "sourceKind": "manifest",
+        "scope": "build"
+      },
+      "run": null
+    },
+    {
+      "id": "linux-fact-1",
+      "kind": "fact",
+      "repo": "torvalds/linux",
+      "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+      "relation": "depends_on",
+      "object": {
+        "id": 25,
+        "name": "C",
+        "type": "language"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about C matches a fact extracted from the repository manifests.",
+      "evidence": null,
+      "fact": {
+        "path": "Makefile",
+        "line": 1,
+        "raw": "# SPDX-License-Identifier: GPL-2.0",
+        "sourceKind": "manifest",
+        "scope": "build"
+      },
+      "run": null
+    },
+    {
+      "id": "linux-claim-1",
+      "kind": "claim",
+      "repo": "torvalds/linux",
+      "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+      "relation": "written_in",
+      "object": {
+        "id": 25,
+        "name": "C",
+        "type": "language"
+      },
+      "verdict": "supported",
+      "ruleId": "R001",
+      "explanation": "The claim about C matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "README",
+        "line": 3,
+        "before": "For more information, see the project documentation.",
+        "quote": "The Linux kernel is written mostly in the C programming language.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "Makefile",
+        "line": 1,
+        "raw": "# SPDX-License-Identifier: GPL-2.0",
+        "sourceKind": "manifest",
+        "scope": "build"
+      },
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

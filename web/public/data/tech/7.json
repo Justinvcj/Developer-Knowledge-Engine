@@ -1,0 +1,65 @@
+{
+  "entity": {
+    "id": 7,
+    "name": "Django",
+    "type": "framework",
+    "factRepoCount": 0,
+    "claimRepoCount": 1
+  },
+  "items": [
+    {
+      "id": "flask-claim-10",
+      "kind": "claim",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "alternative_to",
+      "object": {
+        "id": 7,
+        "name": "Django",
+        "type": "framework"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about Django cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "docs/foreword.rst",
+        "line": 33,
+        "before": "For more information, see the project documentation.",
+        "quote": "Flask is an alternative to Django for developers who want a smaller core.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "flask-claim-11",
+      "kind": "claim",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "supersedes",
+      "object": {
+        "id": 7,
+        "name": "Django",
+        "type": "framework"
+      },
+      "verdict": "unsupported",
+      "ruleId": "R002",
+      "explanation": "No manifest, lockfile, or import evidence for Django was found in the repository.",
+      "evidence": {
+        "path": "docs/changes.rst",
+        "line": 201,
+        "before": "For more information, see the project documentation.",
+        "quote": "Flask supersedes the earlier Django-based prototype of the project.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

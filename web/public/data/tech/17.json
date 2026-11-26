@@ -1,0 +1,71 @@
+{
+  "entity": {
+    "id": 17,
+    "name": "Kubernetes",
+    "type": "service",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  "items": [
+    {
+      "id": "kubernetes-claim-6",
+      "kind": "claim",
+      "repo": "kubernetes/kubernetes",
+      "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+      "relation": "alternative_to",
+      "object": {
+        "id": 17,
+        "name": "Kubernetes",
+        "type": "service"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about Kubernetes cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "README.md",
+        "line": 45,
+        "before": "For more information, see the project documentation.",
+        "quote": "Kubernetes is the successor to the Borg system used internally at Google.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "kubernetes-claim-7",
+      "kind": "claim",
+      "repo": "kubernetes/kubernetes",
+      "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+      "relation": "supersedes",
+      "object": {
+        "id": 17,
+        "name": "Kubernetes",
+        "type": "service"
+      },
+      "verdict": "contradicted",
+      "ruleId": "R003",
+      "explanation": "Extracted facts conflict with what the documentation says about Kubernetes.",
+      "evidence": {
+        "path": "README.md",
+        "line": 51,
+        "before": "For more information, see the project documentation.",
+        "quote": "Kubernetes supersedes Docker as the container runtime.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "build/build-image/Dockerfile",
+        "line": 1,
+        "raw": "FROM golang:1.22",
+        "sourceKind": "container",
+        "scope": "build"
+      },
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

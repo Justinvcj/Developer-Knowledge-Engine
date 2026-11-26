@@ -1,0 +1,101 @@
+{
+  "entity": {
+    "id": 24,
+    "name": "Go",
+    "type": "language",
+    "factRepoCount": 2,
+    "claimRepoCount": 2
+  },
+  "items": [
+    {
+      "id": "rust-claim-5",
+      "kind": "claim",
+      "repo": "rust-lang/rust",
+      "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+      "relation": "written_in",
+      "object": {
+        "id": 24,
+        "name": "Go",
+        "type": "language"
+      },
+      "verdict": "contradicted",
+      "ruleId": "R003",
+      "explanation": "Extracted facts conflict with what the documentation says about Go.",
+      "evidence": {
+        "path": "README.md",
+        "line": 22,
+        "before": "For more information, see the project documentation.",
+        "quote": "The compiler driver is written in Go for fast startup.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "compiler/rustc/Cargo.toml",
+        "line": 1,
+        "raw": "[package] name = \"rustc\"",
+        "sourceKind": "manifest",
+        "scope": "build"
+      },
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "kubernetes-fact-1",
+      "kind": "fact",
+      "repo": "kubernetes/kubernetes",
+      "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+      "relation": "depends_on",
+      "object": {
+        "id": 24,
+        "name": "Go",
+        "type": "language"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about Go matches a fact extracted from the repository manifests.",
+      "evidence": null,
+      "fact": {
+        "path": "go.mod",
+        "line": 5,
+        "raw": "go 1.22.0",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": null
+    },
+    {
+      "id": "kubernetes-claim-1",
+      "kind": "claim",
+      "repo": "kubernetes/kubernetes",
+      "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+      "relation": "written_in",
+      "object": {
+        "id": 24,
+        "name": "Go",
+        "type": "language"
+      },
+      "verdict": "supported",
+      "ruleId": "R001",
+      "explanation": "The claim about Go matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "README.md",
+        "line": 12,
+        "before": "For more information, see the project documentation.",
+        "quote": "Kubernetes is written in Go and builds with the standard Go toolchain.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "go.mod",
+        "line": 5,
+        "raw": "go 1.22.0",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "entity": {
+    "id": 9,
+    "name": "TensorFlow",
+    "type": "framework",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  "items": [
+    {
+      "id": "tensorflow-claim-5",
+      "kind": "claim",
+      "repo": "tensorflow/tensorflow",
+      "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+      "relation": "depends_on",
+      "object": {
+        "id": 9,
+        "name": "TensorFlow",
+        "type": "framework"
+      },
+      "verdict": "contradicted",
+      "ruleId": "dep-check-03",
+      "explanation": "Extracted facts conflict with what the documentation says about TensorFlow.",
+      "evidence": {
+        "path": "README.md",
+        "line": 130,
+        "before": "For more information, see the project documentation.",
+        "quote": "TensorFlow 2.x requires CUDA 9 for all GPU builds.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "tensorflow/tools/pip_package/setup.py",
+        "line": 210,
+        "raw": "'nvidia-cuda-runtime-cu12'",
+        "sourceKind": "manifest",
+        "scope": "optional"
+      },
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "tensorflow-claim-7",
+      "kind": "claim",
+      "repo": "tensorflow/tensorflow",
+      "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+      "relation": "alternative_to",
+      "object": {
+        "id": 9,
+        "name": "TensorFlow",
+        "type": "framework"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about TensorFlow cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "README.md",
+        "line": 7,
+        "before": "For more information, see the project documentation.",
+        "quote": "TensorFlow offers an end-to-end alternative to other ML frameworks.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

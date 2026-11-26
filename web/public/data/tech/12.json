@@ -1,0 +1,122 @@
+{
+  "entity": {
+    "id": 12,
+    "name": "numpy",
+    "type": "package",
+    "factRepoCount": 1,
+    "claimRepoCount": 3
+  },
+  "items": [
+    {
+      "id": "flask-claim-3",
+      "kind": "claim",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "depends_on",
+      "object": {
+        "id": 12,
+        "name": "numpy",
+        "type": "package"
+      },
+      "verdict": "unsupported",
+      "ruleId": "dep-check-02",
+      "explanation": "No manifest, lockfile, or import evidence for numpy was found in the repository.",
+      "evidence": {
+        "path": "docs/quickstart.rst",
+        "line": 140,
+        "before": "For more information, see the project documentation.",
+        "quote": "Flask requires numpy for its built-in JSON serialization of arrays.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "django-claim-4",
+      "kind": "claim",
+      "repo": "django/django",
+      "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+      "relation": "depends_on",
+      "object": {
+        "id": 12,
+        "name": "numpy",
+        "type": "package"
+      },
+      "verdict": "unsupported",
+      "ruleId": "dep-check-02",
+      "explanation": "No manifest, lockfile, or import evidence for numpy was found in the repository.",
+      "evidence": {
+        "path": "docs/topics/db/queries.txt",
+        "line": 77,
+        "before": "For more information, see the project documentation.",
+        "quote": "QuerySet aggregation relies on numpy for vectorized computation.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "tensorflow-fact-1",
+      "kind": "fact",
+      "repo": "tensorflow/tensorflow",
+      "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+      "relation": "depends_on",
+      "object": {
+        "id": 12,
+        "name": "numpy",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about numpy matches a fact extracted from the repository manifests.",
+      "evidence": null,
+      "fact": {
+        "path": "tensorflow/tools/pip_package/setup.py",
+        "line": 90,
+        "raw": "'numpy >= 1.26.0'",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": null
+    },
+    {
+      "id": "tensorflow-claim-1",
+      "kind": "claim",
+      "repo": "tensorflow/tensorflow",
+      "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+      "relation": "depends_on",
+      "object": {
+        "id": 12,
+        "name": "numpy",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about numpy matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "README.md",
+        "line": 55,
+        "before": "For more information, see the project documentation.",
+        "quote": "TensorFlow uses numpy arrays as the common interchange format for tensors.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "tensorflow/tools/pip_package/setup.py",
+        "line": 90,
+        "raw": "'numpy >= 1.26.0'",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

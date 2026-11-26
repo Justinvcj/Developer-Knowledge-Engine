@@ -1,0 +1,203 @@
+{
+  "entity": {
+    "id": 16,
+    "name": "Docker",
+    "type": "service",
+    "factRepoCount": 4,
+    "claimRepoCount": 4
+  },
+  "items": [
+    {
+      "id": "flask-fact-5",
+      "kind": "fact",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "depends_on",
+      "object": {
+        "id": 16,
+        "name": "Docker",
+        "type": "service"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "Docker is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "Dockerfile",
+        "line": 1,
+        "raw": "FROM python:3.12-slim",
+        "sourceKind": "container",
+        "scope": "build"
+      },
+      "run": null
+    },
+    {
+      "id": "express-fact-5",
+      "kind": "fact",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "depends_on",
+      "object": {
+        "id": 16,
+        "name": "Docker",
+        "type": "service"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "Docker is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "examples/docker/Dockerfile",
+        "line": 1,
+        "raw": "FROM node:20-alpine",
+        "sourceKind": "container",
+        "scope": "build"
+      },
+      "run": null
+    },
+    {
+      "id": "django-claim-8",
+      "kind": "claim",
+      "repo": "django/django",
+      "sha": "9c8b7a6958473625140f1e2d3c4b5a69788796a5",
+      "relation": "requires_service",
+      "object": {
+        "id": 16,
+        "name": "Docker",
+        "type": "service"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about Docker cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "docs/howto/deployment/index.txt",
+        "line": 18,
+        "before": "For more information, see the project documentation.",
+        "quote": "Django applications are commonly deployed in Docker containers.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "tensorflow-claim-3",
+      "kind": "claim",
+      "repo": "tensorflow/tensorflow",
+      "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+      "relation": "requires_service",
+      "object": {
+        "id": 16,
+        "name": "Docker",
+        "type": "service"
+      },
+      "verdict": "supported",
+      "ruleId": "R001",
+      "explanation": "The claim about Docker matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "tensorflow/tools/dockerfiles/README.md",
+        "line": 8,
+        "before": "For more information, see the project documentation.",
+        "quote": "Official TensorFlow images are published for Docker.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "tensorflow/tools/dockerfiles/dockerfiles/cpu.Dockerfile",
+        "line": 1,
+        "raw": "FROM ubuntu:22.04",
+        "sourceKind": "container",
+        "scope": "build"
+      },
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "kubernetes-claim-2",
+      "kind": "claim",
+      "repo": "kubernetes/kubernetes",
+      "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+      "relation": "requires_service",
+      "object": {
+        "id": 16,
+        "name": "Docker",
+        "type": "service"
+      },
+      "verdict": "supported",
+      "ruleId": "R001",
+      "explanation": "The claim about Docker matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "build/README.md",
+        "line": 20,
+        "before": "For more information, see the project documentation.",
+        "quote": "Release artifacts are built inside Docker containers.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "build/build-image/Dockerfile",
+        "line": 1,
+        "raw": "FROM golang:1.22",
+        "sourceKind": "container",
+        "scope": "build"
+      },
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "kubernetes-fact-4",
+      "kind": "fact",
+      "repo": "kubernetes/kubernetes",
+      "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+      "relation": "depends_on",
+      "object": {
+        "id": 16,
+        "name": "Docker",
+        "type": "service"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "Docker is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "test/images/Makefile",
+        "line": 3,
+        "raw": "REGISTRY ?= registry.k8s.io",
+        "sourceKind": "container",
+        "scope": "build"
+      },
+      "run": null
+    },
+    {
+      "id": "linux-claim-4",
+      "kind": "claim",
+      "repo": "torvalds/linux",
+      "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+      "relation": "requires_service",
+      "object": {
+        "id": 16,
+        "name": "Docker",
+        "type": "service"
+      },
+      "verdict": "unverifiable",
+      "ruleId": "R004",
+      "explanation": "The claim about Docker cannot be checked against any extractable fact.",
+      "evidence": {
+        "path": "Documentation/process/howto.rst",
+        "line": 140,
+        "before": "For more information, see the project documentation.",
+        "quote": "Many developers test kernel changes inside Docker based environments.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": null,
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "entity": {
+    "id": 22,
+    "name": "cargo",
+    "type": "tool",
+    "factRepoCount": 1,
+    "claimRepoCount": 0
+  },
+  "items": [
+    {
+      "id": "rust-fact-1",
+      "kind": "fact",
+      "repo": "rust-lang/rust",
+      "sha": "7a6b5c4d3e2f10918273645546372819a0b1c2d3",
+      "relation": "depends_on",
+      "object": {
+        "id": 22,
+        "name": "cargo",
+        "type": "tool"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about cargo matches a fact extracted from the repository manifests.",
+      "evidence": null,
+      "fact": {
+        "path": "Cargo.toml",
+        "line": 1,
+        "raw": "[workspace]",
+        "sourceKind": "manifest",
+        "scope": "build"
+      },
+      "run": null
+    }
+  ]
+}

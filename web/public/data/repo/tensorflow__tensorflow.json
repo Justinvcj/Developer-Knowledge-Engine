@@ -1,0 +1,311 @@
+[
+  {
+    "id": "tensorflow-fact-1",
+    "kind": "fact",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "depends_on",
+    "object": {
+      "id": 12,
+      "name": "numpy",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about numpy matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "tensorflow/tools/pip_package/setup.py",
+      "line": 90,
+      "raw": "'numpy >= 1.26.0'",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": null
+  },
+  {
+    "id": "tensorflow-claim-1",
+    "kind": "claim",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "depends_on",
+    "object": {
+      "id": 12,
+      "name": "numpy",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about numpy matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "README.md",
+      "line": 55,
+      "before": "For more information, see the project documentation.",
+      "quote": "TensorFlow uses numpy arrays as the common interchange format for tensors.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "tensorflow/tools/pip_package/setup.py",
+      "line": 90,
+      "raw": "'numpy >= 1.26.0'",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "tensorflow-claim-2",
+    "kind": "claim",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "written_in",
+    "object": {
+      "id": 26,
+      "name": "C++",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about C++ matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "README.md",
+      "line": 4,
+      "before": "For more information, see the project documentation.",
+      "quote": "The TensorFlow core is implemented in C++ with a Python API on top.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "tensorflow/core/BUILD",
+      "line": 1,
+      "raw": "cc_library(name = \"core\")",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "tensorflow-fact-2",
+    "kind": "fact",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "depends_on",
+    "object": {
+      "id": 1,
+      "name": "Python",
+      "type": "language"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "Python is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "tensorflow/tools/pip_package/setup.py",
+      "line": 60,
+      "raw": "python_requires='>=3.9'",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": null
+  },
+  {
+    "id": "tensorflow-claim-3",
+    "kind": "claim",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "requires_service",
+    "object": {
+      "id": 16,
+      "name": "Docker",
+      "type": "service"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about Docker matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "tensorflow/tools/dockerfiles/README.md",
+      "line": 8,
+      "before": "For more information, see the project documentation.",
+      "quote": "Official TensorFlow images are published for Docker.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "tensorflow/tools/dockerfiles/dockerfiles/cpu.Dockerfile",
+      "line": 1,
+      "raw": "FROM ubuntu:22.04",
+      "sourceKind": "container",
+      "scope": "build"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "tensorflow-claim-4",
+    "kind": "claim",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "depends_on",
+    "object": {
+      "id": 3,
+      "name": "TypeScript",
+      "type": "language"
+    },
+    "verdict": "unsupported",
+    "ruleId": "dep-check-02",
+    "explanation": "No manifest, lockfile, or import evidence for TypeScript was found in the repository.",
+    "evidence": {
+      "path": "README.md",
+      "line": 88,
+      "before": "For more information, see the project documentation.",
+      "quote": "TensorFlow provides first-class TypeScript compilation of models.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "tensorflow-fact-3",
+    "kind": "fact",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "depends_on",
+    "object": {
+      "id": 14,
+      "name": "pip",
+      "type": "package"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "pip is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "tensorflow/tools/pip_package/setup.py",
+      "line": 150,
+      "raw": "pip >= 20.0",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "tensorflow-claim-5",
+    "kind": "claim",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "depends_on",
+    "object": {
+      "id": 9,
+      "name": "TensorFlow",
+      "type": "framework"
+    },
+    "verdict": "contradicted",
+    "ruleId": "dep-check-03",
+    "explanation": "Extracted facts conflict with what the documentation says about TensorFlow.",
+    "evidence": {
+      "path": "README.md",
+      "line": 130,
+      "before": "For more information, see the project documentation.",
+      "quote": "TensorFlow 2.x requires CUDA 9 for all GPU builds.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "tensorflow/tools/pip_package/setup.py",
+      "line": 210,
+      "raw": "'nvidia-cuda-runtime-cu12'",
+      "sourceKind": "manifest",
+      "scope": "optional"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "tensorflow-claim-6",
+    "kind": "claim",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "integrates_with",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about GitHub Actions cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "CONTRIBUTING.md",
+      "line": 40,
+      "before": "For more information, see the project documentation.",
+      "quote": "Some checks run in GitHub Actions in addition to internal CI.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "tensorflow-fact-4",
+    "kind": "fact",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "depends_on",
+    "object": {
+      "id": 23,
+      "name": "make",
+      "type": "tool"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "make is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "tensorflow/lite/Makefile",
+      "line": 1,
+      "raw": "TFLITE_ROOT_PATH := tensorflow/lite",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "tensorflow-claim-7",
+    "kind": "claim",
+    "repo": "tensorflow/tensorflow",
+    "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c",
+    "relation": "alternative_to",
+    "object": {
+      "id": 9,
+      "name": "TensorFlow",
+      "type": "framework"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about TensorFlow cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "README.md",
+      "line": 7,
+      "before": "For more information, see the project documentation.",
+      "quote": "TensorFlow offers an end-to-end alternative to other ML frameworks.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  }
+]

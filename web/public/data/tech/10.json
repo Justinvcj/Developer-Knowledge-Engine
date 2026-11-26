@@ -1,0 +1,68 @@
+{
+  "entity": {
+    "id": 10,
+    "name": "Werkzeug",
+    "type": "package",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  "items": [
+    {
+      "id": "flask-fact-1",
+      "kind": "fact",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "depends_on",
+      "object": {
+        "id": 10,
+        "name": "Werkzeug",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about Werkzeug matches a fact extracted from the repository manifests.",
+      "evidence": null,
+      "fact": {
+        "path": "requirements.txt",
+        "line": 1,
+        "raw": "werkzeug>=3.0.0",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": null
+    },
+    {
+      "id": "flask-claim-9",
+      "kind": "claim",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "depends_on",
+      "object": {
+        "id": 10,
+        "name": "Werkzeug",
+        "type": "package"
+      },
+      "verdict": "contradicted",
+      "ruleId": "dep-check-03",
+      "explanation": "Extracted facts conflict with what the documentation says about Werkzeug.",
+      "evidence": {
+        "path": "docs/installation.rst",
+        "line": 15,
+        "before": "For more information, see the project documentation.",
+        "quote": "Flask requires Werkzeug 1.x and does not support newer releases.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "requirements.txt",
+        "line": 1,
+        "raw": "werkzeug>=3.0.0",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": {
+        "model": "gpt-4-turbo",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

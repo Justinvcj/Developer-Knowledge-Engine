@@ -1,0 +1,362 @@
+[
+  {
+    "id": "react-fact-1",
+    "kind": "fact",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "depends_on",
+    "object": {
+      "id": 2,
+      "name": "JavaScript",
+      "type": "language"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "JavaScript is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "package.json",
+      "line": 20,
+      "raw": "\"node\": \"^20.19.0 || >=22.12.0\"",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "react-claim-1",
+    "kind": "claim",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "written_in",
+    "object": {
+      "id": 2,
+      "name": "JavaScript",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about JavaScript matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "README.md",
+      "line": 3,
+      "before": "For more information, see the project documentation.",
+      "quote": "React is a JavaScript library for building user interfaces.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "package.json",
+      "line": 1,
+      "raw": "\"name\": \"react-build\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "react-claim-2",
+    "kind": "claim",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "depends_on",
+    "object": {
+      "id": 21,
+      "name": "webpack",
+      "type": "tool"
+    },
+    "verdict": "unsupported",
+    "ruleId": "dep-check-02",
+    "explanation": "No manifest, lockfile, or import evidence for webpack was found in the repository.",
+    "evidence": {
+      "path": "README.md",
+      "line": 44,
+      "before": "For more information, see the project documentation.",
+      "quote": "React ships with a pre-configured webpack build for every package.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "react-fact-2",
+    "kind": "fact",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "depends_on",
+    "object": {
+      "id": 21,
+      "name": "webpack",
+      "type": "tool"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "webpack is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "package.json",
+      "line": 101,
+      "raw": "\"webpack\": \"^5.82.1\"",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "react-claim-3",
+    "kind": "claim",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "written_in",
+    "object": {
+      "id": 3,
+      "name": "TypeScript",
+      "type": "language"
+    },
+    "verdict": "contradicted",
+    "ruleId": "R003",
+    "explanation": "Extracted facts conflict with what the documentation says about TypeScript.",
+    "evidence": {
+      "path": "README.md",
+      "line": 29,
+      "before": "For more information, see the project documentation.",
+      "quote": "React source code is written entirely in TypeScript.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "package.json",
+      "line": 88,
+      "raw": "\"flow-bin\": \"^0.279.0\"",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "react-fact-3",
+    "kind": "fact",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "depends_on",
+    "object": {
+      "id": 15,
+      "name": "npm",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about npm matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "package.json",
+      "line": 33,
+      "raw": "\"yarn\": \"1.22.22\"",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "react-claim-4",
+    "kind": "claim",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "depends_on",
+    "object": {
+      "id": 15,
+      "name": "npm",
+      "type": "package"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about npm matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "CONTRIBUTING.md",
+      "line": 50,
+      "before": "For more information, see the project documentation.",
+      "quote": "Run yarn install after npm install -g yarn to set up the workspace.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "package.json",
+      "line": 33,
+      "raw": "\"yarn\": \"1.22.22\"",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "react-claim-5",
+    "kind": "claim",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "integrates_with",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about GitHub Actions matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "CONTRIBUTING.md",
+      "line": 70,
+      "before": "For more information, see the project documentation.",
+      "quote": "Pull requests are validated by GitHub Actions workflows.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": ".github/workflows/runtime_build_and_test.yml",
+      "line": 1,
+      "raw": "name: (Runtime) Build and Test",
+      "sourceKind": "ci",
+      "scope": "dev"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "react-fact-4",
+    "kind": "fact",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "depends_on",
+    "object": {
+      "id": 2,
+      "name": "JavaScript",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about JavaScript matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "packages/react/package.json",
+      "line": 20,
+      "raw": "\"scheduler\": \"^0.27.0\"",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": null
+  },
+  {
+    "id": "react-claim-6",
+    "kind": "claim",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "depends_on",
+    "object": {
+      "id": 4,
+      "name": "Rust",
+      "type": "language"
+    },
+    "verdict": "unsupported",
+    "ruleId": "dep-check-02",
+    "explanation": "No manifest, lockfile, or import evidence for Rust was found in the repository.",
+    "evidence": {
+      "path": "README.md",
+      "line": 120,
+      "before": "For more information, see the project documentation.",
+      "quote": "The React compiler is implemented in Rust.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "react-claim-7",
+    "kind": "claim",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "integrates_with",
+    "object": {
+      "id": 23,
+      "name": "make",
+      "type": "tool"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about make cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "README.md",
+      "line": 85,
+      "before": "For more information, see the project documentation.",
+      "quote": "Contributors can use make to run common tasks locally.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "react-fact-5",
+    "kind": "fact",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "depends_on",
+    "object": {
+      "id": 20,
+      "name": "pytest",
+      "type": "tool"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "pytest is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "package.json",
+      "line": 120,
+      "raw": "\"jest\": \"^29.4.2\"",
+      "sourceKind": "manifest",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "react-claim-8",
+    "kind": "claim",
+    "repo": "facebook/react",
+    "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+    "relation": "alternative_to",
+    "object": {
+      "id": 5,
+      "name": "Flask",
+      "type": "framework"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about Flask cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "README.md",
+      "line": 15,
+      "before": "For more information, see the project documentation.",
+      "quote": "React is a popular alternative to server-rendered frameworks like Flask templates.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  }
+]

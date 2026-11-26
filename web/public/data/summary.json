@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2024-11-15T00:00:00Z",
+  "repoCount": 8,
+  "claimCount": 61,
+  "factCount": 75,
+  "verdictCounts": {
+    "supported": 40,
+    "unsupported": 13,
+    "contradicted": 9,
+    "unverifiable": 13,
+    "undocumented": 26
+  },
+  "benchmark": [
+    {
+      "model": "gpt-4-turbo",
+      "relation": "depends_on",
+      "precision": 0.89,
+      "recall": 0.76,
+      "f1": 0.82,
+      "quoteRejectionRate": 0.12
+    },
+    {
+      "model": "gpt-4-turbo",
+      "relation": "written_in",
+      "precision": 0.95,
+      "recall": 0.91,
+      "f1": 0.93,
+      "quoteRejectionRate": 0.05
+    },
+    {
+      "model": "claude-3-opus",
+      "relation": "depends_on",
+      "precision": 0.91,
+      "recall": 0.79,
+      "f1": 0.85,
+      "quoteRejectionRate": 0.09
+    },
+    {
+      "model": "claude-3-opus",
+      "relation": "written_in",
+      "precision": 0.96,
+      "recall": 0.92,
+      "f1": 0.94,
+      "quoteRejectionRate": 0.04
+    }
+  ]
+}

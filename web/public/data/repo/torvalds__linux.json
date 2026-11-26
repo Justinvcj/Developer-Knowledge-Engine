@@ -1,0 +1,260 @@
+[
+  {
+    "id": "linux-fact-1",
+    "kind": "fact",
+    "repo": "torvalds/linux",
+    "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+    "relation": "depends_on",
+    "object": {
+      "id": 25,
+      "name": "C",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about C matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "Makefile",
+      "line": 1,
+      "raw": "# SPDX-License-Identifier: GPL-2.0",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "linux-claim-1",
+    "kind": "claim",
+    "repo": "torvalds/linux",
+    "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+    "relation": "written_in",
+    "object": {
+      "id": 25,
+      "name": "C",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about C matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "README",
+      "line": 3,
+      "before": "For more information, see the project documentation.",
+      "quote": "The Linux kernel is written mostly in the C programming language.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "Makefile",
+      "line": 1,
+      "raw": "# SPDX-License-Identifier: GPL-2.0",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "linux-fact-2",
+    "kind": "fact",
+    "repo": "torvalds/linux",
+    "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+    "relation": "depends_on",
+    "object": {
+      "id": 23,
+      "name": "make",
+      "type": "tool"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about make matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "Makefile",
+      "line": 2,
+      "raw": "VERSION = 6",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "linux-claim-2",
+    "kind": "claim",
+    "repo": "torvalds/linux",
+    "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+    "relation": "depends_on",
+    "object": {
+      "id": 23,
+      "name": "make",
+      "type": "tool"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about make matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "Documentation/kbuild/makefiles.rst",
+      "line": 9,
+      "before": "For more information, see the project documentation.",
+      "quote": "The kernel build system is based on GNU make.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "Makefile",
+      "line": 2,
+      "raw": "VERSION = 6",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "linux-claim-3",
+    "kind": "claim",
+    "repo": "torvalds/linux",
+    "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+    "relation": "written_in",
+    "object": {
+      "id": 4,
+      "name": "Rust",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about Rust matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "Documentation/rust/index.rst",
+      "line": 4,
+      "before": "For more information, see the project documentation.",
+      "quote": "Rust support is available for writing certain kernel drivers.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "rust/Makefile",
+      "line": 1,
+      "raw": "obj-$(CONFIG_RUST) += core.o",
+      "sourceKind": "manifest",
+      "scope": "optional"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "linux-fact-3",
+    "kind": "fact",
+    "repo": "torvalds/linux",
+    "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+    "relation": "depends_on",
+    "object": {
+      "id": 1,
+      "name": "Python",
+      "type": "language"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "Python is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "scripts/checkpatch.pl",
+      "line": 1,
+      "raw": "#!/usr/bin/env perl",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "linux-claim-4",
+    "kind": "claim",
+    "repo": "torvalds/linux",
+    "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+    "relation": "requires_service",
+    "object": {
+      "id": 16,
+      "name": "Docker",
+      "type": "service"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about Docker cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "Documentation/process/howto.rst",
+      "line": 140,
+      "before": "For more information, see the project documentation.",
+      "quote": "Many developers test kernel changes inside Docker based environments.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "linux-claim-5",
+    "kind": "claim",
+    "repo": "torvalds/linux",
+    "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+    "relation": "depends_on",
+    "object": {
+      "id": 26,
+      "name": "C++",
+      "type": "language"
+    },
+    "verdict": "unsupported",
+    "ruleId": "dep-check-02",
+    "explanation": "No manifest, lockfile, or import evidence for C++ was found in the repository.",
+    "evidence": {
+      "path": "README",
+      "line": 20,
+      "before": "For more information, see the project documentation.",
+      "quote": "Core subsystems require a C++ compiler to build.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "linux-claim-6",
+    "kind": "claim",
+    "repo": "torvalds/linux",
+    "sha": "b5a49382716051e2d3c4b5a69788796a5b4c3d2e",
+    "relation": "integrates_with",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "contradicted",
+    "ruleId": "R003",
+    "explanation": "Extracted facts conflict with what the documentation says about GitHub Actions.",
+    "evidence": {
+      "path": "Documentation/process/submitting-patches.rst",
+      "line": 60,
+      "before": "For more information, see the project documentation.",
+      "quote": "All kernel patches are tested using GitHub Actions.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "MAINTAINERS",
+      "line": 1,
+      "raw": "Mailing list based review",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "entity": {
+    "id": 15,
+    "name": "npm",
+    "type": "package",
+    "factRepoCount": 2,
+    "claimRepoCount": 2
+  },
+  "items": [
+    {
+      "id": "express-fact-2",
+      "kind": "fact",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "depends_on",
+      "object": {
+        "id": 15,
+        "name": "npm",
+        "type": "package"
+      },
+      "verdict": "undocumented",
+      "ruleId": "dep-check-05",
+      "explanation": "npm is declared in a manifest but no documentation mentions it.",
+      "evidence": null,
+      "fact": {
+        "path": "package-lock.json",
+        "line": 1,
+        "raw": "\"lockfileVersion\": 3",
+        "sourceKind": "lockfile",
+        "scope": "build"
+      },
+      "run": null
+    },
+    {
+      "id": "express-fact-6",
+      "kind": "fact",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "depends_on",
+      "object": {
+        "id": 15,
+        "name": "npm",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about npm matches a fact extracted from the repository manifests.",
+      "evidence": null,
+      "fact": {
+        "path": ".github/workflows/ci.yml",
+        "line": 30,
+        "raw": "run: npm install",
+        "sourceKind": "ci",
+        "scope": "dev"
+      },
+      "run": null
+    },
+    {
+      "id": "express-claim-8",
+      "kind": "claim",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "depends_on",
+      "object": {
+        "id": 15,
+        "name": "npm",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about npm matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "Readme.md",
+        "line": 47,
+        "before": "For more information, see the project documentation.",
+        "quote": "Install Express with npm install express.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "package.json",
+        "line": 1,
+        "raw": "\"name\": \"express\"",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    },
+    {
+      "id": "react-fact-3",
+      "kind": "fact",
+      "repo": "facebook/react",
+      "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+      "relation": "depends_on",
+      "object": {
+        "id": 15,
+        "name": "npm",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about npm matches a fact extracted from the repository manifests.",
+      "evidence": null,
+      "fact": {
+        "path": "package.json",
+        "line": 33,
+        "raw": "\"yarn\": \"1.22.22\"",
+        "sourceKind": "manifest",
+        "scope": "build"
+      },
+      "run": null
+    },
+    {
+      "id": "react-claim-4",
+      "kind": "claim",
+      "repo": "facebook/react",
+      "sha": "e4d3c2b1a09f8e7d6c5b4a39281706f5e4d3c2b1",
+      "relation": "depends_on",
+      "object": {
+        "id": 15,
+        "name": "npm",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about npm matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "CONTRIBUTING.md",
+        "line": 50,
+        "before": "For more information, see the project documentation.",
+        "quote": "Run yarn install after npm install -g yarn to set up the workspace.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "package.json",
+        "line": 33,
+        "raw": "\"yarn\": \"1.22.22\"",
+        "sourceKind": "manifest",
+        "scope": "build"
+      },
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

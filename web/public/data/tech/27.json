@@ -1,0 +1,44 @@
+{
+  "entity": {
+    "id": 27,
+    "name": "Click",
+    "type": "package",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  "items": [
+    {
+      "id": "flask-claim-2",
+      "kind": "claim",
+      "repo": "pallets/flask",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "relation": "depends_on",
+      "object": {
+        "id": 27,
+        "name": "Click",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about Click matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "docs/installation.rst",
+        "line": 22,
+        "before": "For more information, see the project documentation.",
+        "quote": "Flask depends on the Click library to provide its command line interface.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "pyproject.toml",
+        "line": 27,
+        "raw": "\"click>=8.1.3\"",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

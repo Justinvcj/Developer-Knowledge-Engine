@@ -1,0 +1,335 @@
+[
+  {
+    "id": "kubernetes-fact-1",
+    "kind": "fact",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "depends_on",
+    "object": {
+      "id": 24,
+      "name": "Go",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about Go matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "go.mod",
+      "line": 5,
+      "raw": "go 1.22.0",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": null
+  },
+  {
+    "id": "kubernetes-claim-1",
+    "kind": "claim",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "written_in",
+    "object": {
+      "id": 24,
+      "name": "Go",
+      "type": "language"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about Go matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "README.md",
+      "line": 12,
+      "before": "For more information, see the project documentation.",
+      "quote": "Kubernetes is written in Go and builds with the standard Go toolchain.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "go.mod",
+      "line": 5,
+      "raw": "go 1.22.0",
+      "sourceKind": "manifest",
+      "scope": "runtime"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "kubernetes-claim-2",
+    "kind": "claim",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "requires_service",
+    "object": {
+      "id": 16,
+      "name": "Docker",
+      "type": "service"
+    },
+    "verdict": "supported",
+    "ruleId": "R001",
+    "explanation": "The claim about Docker matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "build/README.md",
+      "line": 20,
+      "before": "For more information, see the project documentation.",
+      "quote": "Release artifacts are built inside Docker containers.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "build/build-image/Dockerfile",
+      "line": 1,
+      "raw": "FROM golang:1.22",
+      "sourceKind": "container",
+      "scope": "build"
+    },
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "kubernetes-fact-2",
+    "kind": "fact",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "depends_on",
+    "object": {
+      "id": 23,
+      "name": "make",
+      "type": "tool"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about make matches a fact extracted from the repository manifests.",
+    "evidence": null,
+    "fact": {
+      "path": "Makefile",
+      "line": 10,
+      "raw": "include build/root/Makefile",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "kubernetes-claim-3",
+    "kind": "claim",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "depends_on",
+    "object": {
+      "id": 23,
+      "name": "make",
+      "type": "tool"
+    },
+    "verdict": "supported",
+    "ruleId": "dep-check-01",
+    "explanation": "The claim about make matches a fact extracted from the repository manifests.",
+    "evidence": {
+      "path": "build/README.md",
+      "line": 34,
+      "before": "For more information, see the project documentation.",
+      "quote": "The build is driven by make with targets for each component.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "Makefile",
+      "line": 10,
+      "raw": "include build/root/Makefile",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "kubernetes-fact-3",
+    "kind": "fact",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "depends_on",
+    "object": {
+      "id": 18,
+      "name": "GitHub Actions",
+      "type": "service"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "GitHub Actions is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": ".github/workflows/scorecards.yml",
+      "line": 1,
+      "raw": "name: Scorecards supply-chain security",
+      "sourceKind": "ci",
+      "scope": "dev"
+    },
+    "run": null
+  },
+  {
+    "id": "kubernetes-claim-4",
+    "kind": "claim",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "integrates_with",
+    "object": {
+      "id": 19,
+      "name": "PostgreSQL",
+      "type": "service"
+    },
+    "verdict": "unsupported",
+    "ruleId": "R002",
+    "explanation": "No manifest, lockfile, or import evidence for PostgreSQL was found in the repository.",
+    "evidence": {
+      "path": "README.md",
+      "line": 66,
+      "before": "For more information, see the project documentation.",
+      "quote": "Kubernetes bundles PostgreSQL as its default state store.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "kubernetes-fact-4",
+    "kind": "fact",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "depends_on",
+    "object": {
+      "id": 16,
+      "name": "Docker",
+      "type": "service"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "Docker is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "test/images/Makefile",
+      "line": 3,
+      "raw": "REGISTRY ?= registry.k8s.io",
+      "sourceKind": "container",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "kubernetes-claim-5",
+    "kind": "claim",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "depends_on",
+    "object": {
+      "id": 1,
+      "name": "Python",
+      "type": "language"
+    },
+    "verdict": "unsupported",
+    "ruleId": "dep-check-02",
+    "explanation": "No manifest, lockfile, or import evidence for Python was found in the repository.",
+    "evidence": {
+      "path": "README.md",
+      "line": 80,
+      "before": "For more information, see the project documentation.",
+      "quote": "The scheduler is implemented in Python for easy extension.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "kubernetes-claim-6",
+    "kind": "claim",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "alternative_to",
+    "object": {
+      "id": 17,
+      "name": "Kubernetes",
+      "type": "service"
+    },
+    "verdict": "unverifiable",
+    "ruleId": "R004",
+    "explanation": "The claim about Kubernetes cannot be checked against any extractable fact.",
+    "evidence": {
+      "path": "README.md",
+      "line": 45,
+      "before": "For more information, see the project documentation.",
+      "quote": "Kubernetes is the successor to the Borg system used internally at Google.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": null,
+    "run": {
+      "model": "claude-3-opus",
+      "promptVersion": "v2.3"
+    }
+  },
+  {
+    "id": "kubernetes-fact-5",
+    "kind": "fact",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "depends_on",
+    "object": {
+      "id": 25,
+      "name": "C",
+      "type": "language"
+    },
+    "verdict": "undocumented",
+    "ruleId": "dep-check-05",
+    "explanation": "C is declared in a manifest but no documentation mentions it.",
+    "evidence": null,
+    "fact": {
+      "path": "third_party/forked/golang/Makefile",
+      "line": 1,
+      "raw": "CGO_ENABLED=0",
+      "sourceKind": "manifest",
+      "scope": "build"
+    },
+    "run": null
+  },
+  {
+    "id": "kubernetes-claim-7",
+    "kind": "claim",
+    "repo": "kubernetes/kubernetes",
+    "sha": "3d2c1b0a9f8e7d6c5b4a39281706f5e4d3c2b1a0",
+    "relation": "supersedes",
+    "object": {
+      "id": 17,
+      "name": "Kubernetes",
+      "type": "service"
+    },
+    "verdict": "contradicted",
+    "ruleId": "R003",
+    "explanation": "Extracted facts conflict with what the documentation says about Kubernetes.",
+    "evidence": {
+      "path": "README.md",
+      "line": 51,
+      "before": "For more information, see the project documentation.",
+      "quote": "Kubernetes supersedes Docker as the container runtime.",
+      "after": "Contributions are welcome; see the contributing guide."
+    },
+    "fact": {
+      "path": "build/build-image/Dockerfile",
+      "line": 1,
+      "raw": "FROM golang:1.22",
+      "sourceKind": "container",
+      "scope": "build"
+    },
+    "run": {
+      "model": "gpt-4-turbo",
+      "promptVersion": "v2.3"
+    }
+  }
+]

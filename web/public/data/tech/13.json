@@ -1,0 +1,68 @@
+{
+  "entity": {
+    "id": 13,
+    "name": "body-parser",
+    "type": "package",
+    "factRepoCount": 1,
+    "claimRepoCount": 1
+  },
+  "items": [
+    {
+      "id": "express-fact-1",
+      "kind": "fact",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "depends_on",
+      "object": {
+        "id": 13,
+        "name": "body-parser",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about body-parser matches a fact extracted from the repository manifests.",
+      "evidence": null,
+      "fact": {
+        "path": "package.json",
+        "line": 32,
+        "raw": "\"body-parser\": \"1.20.3\"",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": null
+    },
+    {
+      "id": "express-claim-2",
+      "kind": "claim",
+      "repo": "expressjs/express",
+      "sha": "5f3e2d1c0b9a8877665544332211ffeeddccbbaa",
+      "relation": "depends_on",
+      "object": {
+        "id": 13,
+        "name": "body-parser",
+        "type": "package"
+      },
+      "verdict": "supported",
+      "ruleId": "dep-check-01",
+      "explanation": "The claim about body-parser matches a fact extracted from the repository manifests.",
+      "evidence": {
+        "path": "Readme.md",
+        "line": 92,
+        "before": "For more information, see the project documentation.",
+        "quote": "Express uses body-parser to parse incoming request bodies.",
+        "after": "Contributions are welcome; see the contributing guide."
+      },
+      "fact": {
+        "path": "package.json",
+        "line": 32,
+        "raw": "\"body-parser\": \"1.20.3\"",
+        "sourceKind": "manifest",
+        "scope": "runtime"
+      },
+      "run": {
+        "model": "claude-3-opus",
+        "promptVersion": "v2.3"
+      }
+    }
+  ]
+}

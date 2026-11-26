@@ -12,6 +12,7 @@ __pycache__/
 
 # Database files
 data/
+!web/public/data/
 
 # OS files
 .DS_Store
